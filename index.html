@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Линейка 3D GOLD</title>
+<meta name="claude:search" content="3D-витрина линейки 3D GOLD: шесть пылеотводов для болгарки, мини-машины, коронки и ведра, зажим для плитки, адаптеры и сменные ободы. Модели можно вращать, показать на инструменте, увидеть путь пыли сквозь корпус и разобрать на детали. Тёмная графитовая страница с золотыми деталями, похожа на каталог премиального инструмента.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101215;--bg2:#171a1e;--line:#2a2e35;--ink:#f1ede4;--mute:#a9adb3;--gold:#e4ac35;--gold2:#ffd77a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,52px)}h2{font-size:clamp(26px,3.2vw,40px)}h3{font-size:19px}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,76px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;padding:0;background:radial-gradient(90% 80% at 50% 62%,#2b2820,#17181a 55%,var(--bg))}
+.hero .cv{height:min(74vh,720px);min-height:430px}
+.hero .t{position:absolute;inset:0 0 auto;padding:clamp(22px,3.4vw,48px) max(5vw,16px) 0;pointer-events:none}
+.hero .t p{color:var(--mute);max-width:44ch;margin-top:12px}
+.cv{position:relative}.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.cv canvas:active{cursor:grabbing}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mute);font-size:14px;transition:opacity .3s;pointer-events:none}
+.pick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:26px 0 16px}
+.pick button{background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:0 0 10px;font:700 14px/1.2 Manrope,sans-serif;cursor:pointer;overflow:hidden}
+.pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:8px}
+.pick button[aria-pressed=true]{border-color:var(--gold);background:#24211a}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--bg2);border-radius:16px;overflow:hidden}
+.stage .cv{min-height:600px;background:radial-gradient(70% 60% at 50% 55%,#2c2a24,#191b1e 70%)}
+.bar{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px}
+.bar button,.var button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #4a4d53;background:#14161acc;color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}
+.bar button[aria-pressed=true],.var button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17140c}
+.info{padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;gap:16px}
+.info .task{font-size:17px}
+.var{display:flex;flex-wrap:wrap;gap:8px}
+dl{margin:0;display:grid;gap:12px}dt{color:var(--gold2);font-size:14px;font-weight:700}dd{margin:0;color:#d6d3cb}
+.nums{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.nums b{display:block;font:700 19px Unbounded,sans-serif}.nums span{color:var(--mute);font-size:14px}
+.sys{background:#1b1a17}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.cols img{width:100%;border-radius:12px;display:block;margin-bottom:14px;aspect-ratio:4/3;object-fit:cover}
+.cols p{color:#cfccc3;margin-top:6px}
+.need{display:grid;gap:0;margin-top:26px}
+.need div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.need b{color:var(--ink)}.need span{color:var(--mute)}
+.note{color:var(--mute);margin-top:12px;max-width:68ch}
+@media(max-width:980px){.pick{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.pick button{flex:0 0 118px;scroll-snap-align:start}.stage{grid-template-columns:minmax(0,1fr)}.stage .cv{min-height:0;height:clamp(400px,70vw,560px)}}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}.need div{grid-template-columns:minmax(0,1fr)}.hero .cv{height:560px}.bar button{padding:0 12px;font-size:13px}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="cv"><canvas id="heroCv" aria-label="Вся линейка 3D GOLD, трёхмерная модель"></canvas><div class="load" id="heroLoad">Загружаем линейку…</div></div>
+<div class="t"><div class="wrap"><h1>Линейка 3D GOLD</h1><p>Шесть пылеотводов, зажим для плитки и один быстросъём на всё. Золотое крутят руками, графитовое держит форму.</p></div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>Выберите изделие и покрутите</h2>
+<div class="pick" id="pick" role="group" aria-label="Изделия"></div>
+<div class="stage"><div class="cv"><canvas id="cv" aria-label="Трёхмерная модель изделия"></canvas><div class="load" id="load">Загружаем модель…</div>
+<div class="bar"><button id="bTool" aria-pressed="false">На инструменте</button><button id="bFlow" aria-pressed="false">Путь пыли</button><button id="bEx" aria-pressed="false">Разобрать</button><button id="bSpin" aria-pressed="true">Вращение</button></div></div>
+<div class="info"><h3 id="iN"></h3><p class="task" id="iT"></p><div class="var" id="iV"></div><dl id="iD"></dl><div class="nums" id="iS"></div></div></div>
+<p class="note">Болгарка, мини-машина и ведро показаны условно. Путь пыли показывает, как задуман поток. Это не измерение и не расчёт.</p>
+</div></section>
+
+<section class="band sys"><div class="wrap"><h2>Купил одну насадку, остальные встают сразу</h2>
+<div class="cols">
+<div><img loading="lazy" src="t/kit.jpg" alt="Три адаптера, ключ, барашек и ролик"><h3>Один замок на всё</h3><p>Адаптер под свой шланг вставляется в любую насадку и запирается коротким поворотом. Сейчас готовы размеры 32, 35 и 38 мм.</p></div>
+<div><img src="t/rims.jpg" alt="Три сменных обода для насадки Кромка"><h3>Сменный обод</h3><p>У «Кромки» три обода: с юбкой для полного сбора, обычный и с крупными окнами, чтобы лучше видеть край.</p></div>
+<div><img src="t/cut90.jpg" alt="Насадка для прямого реза"><h3>Кожух остаётся</h3><p>Насадки для реза надеваются на штатный металлический кожух. Болгарка не остаётся без защиты от осколков.</p></div>
+</div></div></section>
+
+<section class="band"><div class="wrap"><h2>Чтобы сели на инструмент, нужны замеры</h2>
+<p class="note">Все модели пока макеты на усреднённых размерах. Печатать для примерки можно, работать с включённым инструментом нельзя.</p>
+<div class="need" id="need"></div></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, $ = id => document.getElementById(id);
+const ITEMS = [
+ {k:"cut90", n:"Рез 90", t:"Прямой рез плитки и штробы", d:[["Крепление","Вилка надевается на штатный кожух, сверху прижимает барашек"],["Пыль","Приёмник стоит сразу за выходом диска из плитки"],["Ход","Два ролика держат расстояние до плитки"],["Версии","Есть зеркальная, для левшей"]]},
+ {k:"cut45", n:"Рез 45", t:"Запил кромки плитки под 45°", d:[["Крепление","Тот же барашек на штатный кожух"],["Пыль","Щель идёт вдоль всей линии реза, за диском второй приёмник"],["Форма","Низ срезан по плоскости плитки, нос сужается и не закрывает линию"],["Версии","Есть зеркальная, для левшей"]]},
+ {k:"mini", n:"Мини", t:"Подрезка мини-машиной с диском 76 мм", d:[["Крепление","Барашек на кожух мини-машины"],["Глубина","Подошва переставляется по четырём отверстиям с шагом 5 мм"],["Ход","Два ролика на подошве"]]},
+ {k:"edge100", n:"Кромка", t:"Шлифовка и полировка края плитки", v:[["edge100","Черепашка 100"],["edge125","Черепашка 125"],["edge115","Лепестковый 115"],["rims","Три обода"]], d:[["Крепление","Два барашка в резьбу боковой ручки"],["Пыль","Кольцевой канал вокруг диска, окна всасывания по кругу"],["Обод","Снимается снизу на пяти саморезах"]]},
+ {k:"ring75", n:"Кольцо", t:"Сверление коронками без пыли", v:[["ring75","Коронки до 70"],["ring100","Коронки до 100"]], d:[["Крепление","Ложится на плитку, три лапы под струбцину или скотч"],["Пыль","Канал-улитка расширяется к патрубку, чтобы тяга была ровнее"],["Наводка","Четыре метки на золотом кольце совмещаются с крестом разметки"]]},
+ {k:"mix", n:"Замес", t:"Сбор пыли при замешивании смеси", d:[["Крепление","Встаёт на край ведра, прижимает барашек"],["Пыль","Широкий раструб по дуге ведра, рёбра делят поток"],["Шланг","Патрубок наклонён вниз, шланг не тянет ведро"]]},
+ {k:"clamp", n:"Зажим", t:"Держит плитку на краю стола под нужным углом", d:[["Поворот","24 зуба, шаг 15°"],["Стол и плитка","Столешница до 26 мм, плитка до 12 мм"],["Статус","Модель сделана раньше, ждёт пробной печати"]]},
+ {k:"kit", n:"Адаптеры", t:"Адаптеры под шланг, ключ, барашек и ролик", d:[["Адаптеры","Под наконечник 32, 35 и 38 мм, другие размеры меняются одним числом"],["Ключ","Затягивает барашки, когда пальцами в перчатках не хватает"],["Крепёж","Болты М8 для барашков, М6 для роликов"]]}
+];
+const NEED = [["Наконечник шланга","наружный диаметр","все насадки"],["Штатный кожух","диаметр, высота борта, толщина металла, фото с трёх сторон","Рез 90 и Рез 45"],["Резьба боковой ручки","диаметр и расстояние до плоскости диска, ширина редуктора","Кромка"],["Вылет диска","от края кожуха до плитки при обычном резе","Рез 90 и Рез 45"],["Мини-машина","модель, фото кожуха и его размеры","Мини"],["Ведро","диаметр верха и толщина края","Замес"]];
+const INFO = {"cut90": {"g": 100, "size": [121, 86, 52]}, "cut45": {"g": 139, "size": [244, 86, 52]}, "mini": {"g": 86, "size": [102, 63, 52]}, "edge100": {"g": 197, "size": [169, 176, 71]}, "edge125": {"g": 238, "size": [191, 198, 71]}, "edge115": {"g": 214, "size": [182, 189, 69]}, "ring75": {"g": 191, "size": [198, 163, 60]}, "ring100": {"g": 223, "size": [225, 192, 60]}, "mix": {"g": 196, "size": [117, 229, 110]}};
+const MAN = {"cut90": {"parts": [{"f": "cut90_body", "c": "body", "e": [0, 0, 0]}, {"f": "cut90_logo", "c": "gold", "e": [0, 0, 34]}, {"f": "cut90_r1", "c": "gold", "e": [0, 0, 30]}, {"f": "cut90_r2", "c": "gold", "e": [0, 0, -30]}, {"f": "cut90_knob", "c": "gold", "e": [0, 0, 42]}, {"f": "cut90_adapter", "c": "gold", "e": [-45.6, 6.4, 0.0]}, {"f": "cut90_grinder", "c": "tool", "e": [0, 0, 0], "t": 1}, {"f": "cut90_guard", "c": "steel", "e": [0, 0, 0], "t": 1}, {"f": "cut90_disc", "c": "steel", "e": [0, 0, 0], "t": 1}], "path": [[[42.0, -41.0, 0.0], [0.0, -41.0, 0.0], [-48.0, -38.0, 0.0], [-84.0, -18.0, 3.0], [-116.0, 4.3, 4.0], [-149.6, 9.0, 4.0], [-197.2, 15.7, 4.0]]]}, "cut45": {"parts": [{"f": "cut45_body", "c": "body", "e": [0, 0, 0]}, {"f": "cut45_logo", "c": "gold", "e": [0, 0, 34]}, {"f": "cut45_knob", "c": "gold", "e": [0, 0, 42]}, {"f": "cut45_adapter", "c": "gold", "e": [-45.9, 3.2, 0.0]}, {"f": "cut45_grinder", "c": "tool", "e": [0, 0, 0], "t": 1}, {"f": "cut45_guard", "c": "steel", "e": [0, 0, 0], "t": 1}, {"f": "cut45_disc", "c": "steel", "e": [0, 0, 0], "t": 1}], "path": [[[52.0, -41.0, 2.0], [10.0, -42.0, 4.0], [-30.0, -48.0, 14.0], [-70.0, -46.0, 14.0], [-92.0, -34.0, 13.0], [-124.0, -11.9, 15.0], [-155.9, -9.6, 15.0], [-203.8, -6.3, 15.0]]]}, "mini": {"parts": [{"f": "mini_body", "c": "body", "e": [0, 0, 0]}, {"f": "mini_logo", "c": "gold", "e": [0, 0, 34]}, {"f": "mini_sole", "c": "dark", "e": [0, -34, 0]}, {"f": "mini_r1", "c": "gold", "e": [0, 0, 30]}, {"f": "mini_r2", "c": "gold", "e": [0, 0, -30]}, {"f": "mini_knob", "c": "gold", "e": [0, 0, 42]}, {"f": "mini_knob2", "c": "gold", "e": [0, 0, 58]}, {"f": "mini_adapter", "c": "gold", "e": [-45.3, 8.0, 0.0]}, {"f": "mini_grinder", "c": "tool", "e": [0, 0, 0], "t": 1}, {"f": "mini_guard", "c": "steel", "e": [0, 0, 0], "t": 1}, {"f": "mini_disc", "c": "steel", "e": [0, 0, 0], "t": 1}], "path": [[[20.0, -26.0, 0.0], [-14.0, -27.0, 0.0], [-44.0, -20.0, 2.0], [-64.0, 2.0, 3.0], [-80.0, 6.3, 3.0], [-111.5, 11.9, 3.0], [-158.8, 20.2, 3.0]]]}, "edge100": {"parts": [{"f": "edge100_body", "c": "body", "e": [0, 0, 0]}, {"f": "edge100_logo", "c": "gold", "e": [15.6, 21.3, 14.0]}, {"f": "edge100_rim", "c": "dark", "e": [0, 0, -42]}, {"f": "edge100_k1", "c": "gold", "e": [45, 0, 0]}, {"f": "edge100_k2", "c": "gold", "e": [-45, 0, 0]}, {"f": "edge100_adapter", "c": "gold", "e": [-27.6, 27.6, 24.4]}, {"f": "edge100_grinder", "c": "tool", "e": [0, 0, 0], "t": 1}, {"f": "edge100_pad", "c": "dark", "e": [0, 0, 0], "t": 1}], "path": [[[8.0, -46.0, -22.0], [47.6, -42.8, -13.0], [61.8, -16.6, -13.0], [62.6, 13.3, -13.0], [49.7, 40.3, -13.0], [26.0, 58.5, -13.0], [-3.3, 63.9, -13.0], [-32.0, 55.4, -13.0], [-51.4, 51.4, -0.9], [-71.8, 71.8, 17.1], [-100.6, 100.6, 42.5]], [[-8.0, -46.0, -22.0], [-47.6, -42.8, -13.0], [-60.9, -19.8, -13.0], [-63.6, 6.7, -13.0], [-55.4, 32.0, -13.0], [-51.4, 51.4, -0.9], [-71.8, 71.8, 17.1], [-100.6, 100.6, 42.5]]]}, "edge125": {"parts": [{"f": "edge125_body", "c": "body", "e": [0, 0, 0]}, {"f": "edge125_logo", "c": "gold", "e": [18.6, 25.3, 14.0]}, {"f": "edge125_rim", "c": "dark", "e": [0, 0, -42]}, {"f": "edge125_k1", "c": "gold", "e": [45, 0, 0]}, {"f": "edge125_k2", "c": "gold", "e": [-45, 0, 0]}, {"f": "edge125_adapter", "c": "gold", "e": [-27.6, 27.6, 24.4]}, {"f": "edge125_grinder", "c": "tool", "e": [0, 0, 0], "t": 1}, {"f": "edge125_pad", "c": "dark", "e": [0, 0, 0], "t": 1}], "path": [[[8.0, -58.5, -22.0], [56.9, -51.2, -13.0], [73.9, -19.8, -13.0], [74.8, 15.9, -13.0], [59.5, 48.1, -13.0], [31.1, 69.9, -13.0], [-4.0, 76.4, -13.0], [-38.2, 66.3, -13.0], [-60.2, 60.2, -0.9], [-80.6, 80.6, 17.1], [-109.4, 109.4, 42.5]], [[-8.0, -58.5, -22.0], [-56.9, -51.2, -13.0], [-72.8, -23.6, -13.0], [-76.1, 8.0, -13.0], [-66.3, 38.2, -13.0], [-60.2, 60.2, -0.9], [-80.6, 80.6, 17.1], [-109.4, 109.4, 42.5]]]}, "edge115": {"parts": [{"f": "edge115_body", "c": "body", "e": [0, 0, 0]}, {"f": "edge115_logo", "c": "gold", "e": [17.4, 23.7, 14.0]}, {"f": "edge115_rim", "c": "dark", "e": [0, 0, -42]}, {"f": "edge115_k1", "c": "gold", "e": [45, 0, 0]}, {"f": "edge115_k2", "c": "gold", "e": [-45, 0, 0]}, {"f": "edge115_adapter", "c": "gold", "e": [-27.6, 27.6, 24.4]}, {"f": "edge115_grinder", "c": "tool", "e": [0, 0, 0], "t": 1}, {"f": "edge115_pad", "c": "dark", "e": [0, 0, 0], "t": 1}], "path": [[[8.0, -53.5, -22.0], [53.1, -47.8, -13.0], [69.1, -18.5, -13.0], [69.9, 14.9, -13.0], [55.6, 45.0, -13.0], [29.1, 65.3, -13.0], [-3.7, 71.4, -13.0], [-35.7, 61.9, -13.0], [-56.7, 56.7, -0.9], [-77.1, 77.1, 17.1], [-105.9, 105.9, 42.5]], [[-8.0, -53.5, -22.0], [-53.1, -47.8, -13.0], [-68.0, -22.1, -13.0], [-71.1, 7.5, -13.0], [-61.9, 35.7, -13.0], [-56.7, 56.7, -0.9], [-77.1, 77.1, 17.1], [-105.9, 105.9, 42.5]]]}, "ring75": {"parts": [{"f": "ring75_body", "c": "body", "e": [0, 0, 0]}, {"f": "ring75_logo", "c": "gold", "e": [-23.9, -13.9, 14.0]}, {"f": "ring75_ring", "c": "gold", "e": [0, 0, 40]}, {"f": "ring75_adapter", "c": "gold", "e": [11.6, 43.1, 11.1]}, {"f": "ring75_core", "c": "steel", "e": [0, 0, 0], "t": 1}], "path": [[[27.7, 16.0, 5.0], [36.0, 34.7, 9.0], [25.2, 56.6, 12.0], [-22.9, 57.6, 12.0], [-57.2, 23.9, 12.0], [-57.1, -24.2, 12.0], [-22.6, -57.8, 12.0], [25.5, -56.5, 12.0], [58.3, -21.2, 12.0], [83.8, 12.7, 27.5], [91.9, 42.7, 35.2], [103.9, 87.7, 46.8]], [[-10.9, 30.1, 5.0], [-28.0, 41.5, 9.0], [-51.4, 34.7, 12.0], [-60.0, -15.5, 12.0], [-28.1, -55.2, 12.0], [22.7, -57.7, 12.0], [58.3, -21.2, 12.0], [83.8, 12.7, 27.5], [91.9, 42.7, 35.2], [103.9, 87.7, 46.8]], [[-30.1, -10.9, 5.0], [-41.5, -28.0, 9.0], [-34.7, -51.4, 12.0], [19.2, -59.0, 12.0], [58.3, -21.2, 12.0], [83.8, 12.7, 27.5], [91.9, 42.7, 35.2], [103.9, 87.7, 46.8]], [[-0.0, -32.0, 5.0], [12.1, -48.5, 9.0], [36.4, -50.2, 12.0], [58.3, -21.2, 12.0], [83.8, 12.7, 27.5], [91.9, 42.7, 35.2], [103.9, 87.7, 46.8]]]}, "ring100": {"parts": [{"f": "ring100_body", "c": "body", "e": [0, 0, 0]}, {"f": "ring100_logo", "c": "gold", "e": [-28.9, -16.8, 14.0]}, {"f": "ring100_ring", "c": "gold", "e": [0, 0, 40]}, {"f": "ring100_adapter", "c": "gold", "e": [11.6, 43.1, 11.1]}, {"f": "ring100_core", "c": "steel", "e": [0, 0, 0], "t": 1}], "path": [[[40.7, 23.5, 5.0], [46.8, 45.2, 9.0], [31.3, 70.3, 12.0], [-28.4, 71.6, 12.0], [-71.1, 29.7, 12.0], [-70.9, -30.1, 12.0], [-28.0, -71.7, 12.0], [31.7, -70.2, 12.0], [72.4, -26.3, 12.0], [98.3, 8.8, 27.5], [106.4, 38.8, 35.2], [118.4, 83.8, 46.8]], [[-16.1, 44.2, 5.0], [-36.3, 53.9, 9.0], [-63.8, 43.1, 12.0], [-74.5, -19.3, 12.0], [-35.0, -68.6, 12.0], [28.2, -71.6, 12.0], [72.4, -26.3, 12.0], [98.3, 8.8, 27.5], [106.4, 38.8, 35.2], [118.4, 83.8, 46.8]], [[-44.2, -16.1, 5.0], [-53.9, -36.3, 9.0], [-43.1, -63.8, 12.0], [23.8, -73.2, 12.0], [72.4, -26.3, 12.0], [98.3, 8.8, 27.5], [106.4, 38.8, 35.2], [118.4, 83.8, 46.8]], [[-0.0, -47.0, 5.0], [15.7, -63.1, 9.0], [45.3, -62.3, 12.0], [72.4, -26.3, 12.0], [98.3, 8.8, 27.5], [106.4, 38.8, 35.2], [118.4, 83.8, 46.8]]]}, "mix": {"parts": [{"f": "mix_body", "c": "body", "e": [0, 0, 0]}, {"f": "mix_logo", "c": "gold", "e": [64.8, 24.6, 14.0]}, {"f": "mix_knob", "c": "gold", "e": [40, 0, 0]}, {"f": "mix_adapter", "c": "gold", "e": [44.6, 0.0, -11.1]}, {"f": "mix_bucket", "c": "tool", "e": [0, 0, 0], "t": 1}], "path": [[[95.0, -85.0, -30.0], [125.0, -76.5, 18.0], [152.0, -63.8, 32.0], [172.0, -21.2, 33.0], [185.9, 0.0, 31.5], [217.0, 0.0, 23.8], [263.6, 0.0, 12.2]], [[95.0, -40.0, -30.0], [125.0, -36.0, 18.0], [152.0, -30.0, 32.0], [172.0, -10.0, 33.0], [185.9, 0.0, 31.5], [217.0, 0.0, 23.8], [263.6, 0.0, 12.2]], [[95.0, 0.0, -30.0], [125.0, 0.0, 18.0], [152.0, 0.0, 32.0], [172.0, 0.0, 33.0], [185.9, 0.0, 31.5], [217.0, 0.0, 23.8], [263.6, 0.0, 12.2]], [[95.0, 40.0, -30.0], [125.0, 36.0, 18.0], [152.0, 30.0, 32.0], [172.0, 10.0, 33.0], [185.9, 0.0, 31.5], [217.0, 0.0, 23.8], [263.6, 0.0, 12.2]], [[95.0, 85.0, -30.0], [125.0, 76.5, 18.0], [152.0, 63.8, 32.0], [172.0, 21.2, 33.0], [185.9, 0.0, 31.5], [217.0, 0.0, 23.8], [263.6, 0.0, 12.2]]]}, "rims": {"parts": [{"f": "rims_0", "c": "dark", "e": [0, 0, 0]}, {"f": "rims_1", "c": "gold", "e": [0, 0, 0]}, {"f": "rims_2", "c": "dark", "e": [0, 0, 0]}], "path": []}, "kit": {"parts": [{"f": "kit_a32", "c": "gold", "e": [0, 0, 0]}, {"f": "kit_a35", "c": "gold", "e": [0, 0, 0]}, {"f": "kit_a38", "c": "gold", "e": [0, 0, 0]}, {"f": "kit_key", "c": "body", "e": [0, 0, 0]}, {"f": "kit_klogo", "c": "gold", "e": [0, 0, 24]}, {"f": "kit_kn1", "c": "gold", "e": [0, 0, 0]}, {"f": "kit_ro1", "c": "gold", "e": [0, 0, 0]}], "path": []}, "family": {"parts": [{"f": "family_body", "c": "body", "e": [0, 0, 0]}, {"f": "family_gold", "c": "gold", "e": [0, 0, 0]}, {"f": "family_dark", "c": "dark", "e": [0, 0, 0]}], "path": []}, "clamp": {"parts": [{"f": "clamp_a", "c": "body", "e": [-25, 0, 0], "r": 0}, {"f": "clamp_logo", "c": "gold", "e": [-25, 0, 40], "r": 0}, {"f": "clamp_b", "c": "body", "e": [25, 0, 0], "r": 1}, {"f": "clamp_padA", "c": "gold", "e": [-25, -25, 0], "r": 0}, {"f": "clamp_padB", "c": "gold", "e": [50, 0, 0], "r": 1}, {"f": "clamp_scrA", "c": "gold", "e": [-25, 45, 0], "r": 0}, {"f": "clamp_scrB", "c": "gold", "e": [80, 0, 0], "r": 1}, {"f": "clamp_knob", "c": "gold", "e": [0, 0, -45], "r": 0}, {"f": "clamp_bolt", "c": "steel", "e": [0, 0, -75], "r": 0}], "path": []}};
+/* плитка под насадкой */
+function slabFor(k){
+  if (!/^(cut90|cut45|mini)$/.test(k)) return null; const g = new THREE.Group(), m = std({color:col(0x55565a), roughness:.5, clearcoat:.35});
+  const put = (pts, w) => { const s = new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), o = new THREE.Mesh(new THREE.ExtrudeGeometry(s, {depth:w, bevelEnabled:false}), m); o.receiveShadow = o.castShadow = true; o.rotation.y = Math.PI/2; g.add(o); return o; };
+  // контур в плоскости (z,y), вытягивание вдоль x
+  const y = k === "mini" ? -36 : -40, q = Math.SQRT1_2;
+  if (k === "cut45"){ const P = (u,v) => { const yy = (u+v)*q, zz = (v-u)*q; return [-zz, yy]; }, u0 = -28.28; put([P(u0+1,u0-.4), P(u0+150,u0-.4), P(u0+150,u0-10), P(u0-8.6,u0-10)], 250).position.x = -150; }
+  else for (const s of [-1,1]) put([[s*1.4,y-.3],[s*105,y-.3],[s*105,y-10],[s*1.4,y-10]], 250).position.x = -150;
+  return g;
+}
+/* поток: частицы бегут по заданным линиям через корпус в шланг */
+function flowFor(paths){
+  if (!paths.length) return null; const cs = paths.map(p => new THREE.CatmullRomCurve3(p.map(q => new THREE.Vector3(...q)), false, "centripetal")), N = 520, pos = new Float32Array(N*3), P = [];
+  for (let i = 0; i < N; i++) P.push({c:cs[i%cs.length], t:Math.random(), v:.28+Math.random()*.22, a:Math.random()*6.28, r:Math.sqrt(Math.random())});
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos,3)); const v = new THREE.Vector3();
+  const o = new THREE.Points(g, new THREE.PointsMaterial({color:0xffc451, size:5, map:radial([[0,"rgba(255,255,255,1)"],[.4,"rgba(255,255,255,.85)"],[1,"rgba(255,255,255,0)"]]), transparent:true, depthWrite:false, toneMapped:false})); o.frustumCulled = false; o.renderOrder = 5;
+  const step = dt => { P.forEach((p,i) => { p.t += p.v*dt*(reduce ? 0 : 1); if (p.t > 1) p.t -= 1; p.c.getPoint(p.t, v); const w = 3+9*Math.min(1, p.t*1.6), a = p.a+p.t*5; pos[i*3] = v.x+Math.cos(a)*p.r*w; pos[i*3+1] = v.y+Math.sin(a)*p.r*w; pos[i*3+2] = v.z+Math.sin(a*1.7)*p.r*w*.8; }); g.attributes.position.needsUpdate = true; };
+  step(0); return {o, step};
+}
+/* ---------- 3D: материалы, свет, загрузка ---------- */
+const geoCache = {};
+const mats = {};
+const col = h => new THREE.Color(h).convertSRGBToLinear();
+// запечённые тени: углубления и стыки темнее. Только для деталей с атрибутом ao
+function withAO(m){
+  m.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float ao; varying float vAO;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvAO = ao;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vAO;").replace("#include <aomap_fragment>",
+      "float oc = pow(clamp(vAO*1.12,0.,1.),1.5); reflectedLight.indirectDiffuse *= oc; reflectedLight.indirectSpecular *= mix(.12,1.,oc); reflectedLight.directDiffuse *= mix(.35,1.,oc); reflectedLight.directSpecular *= mix(.2,1.,oc);");
+  };
+  m.customProgramCacheKey = () => "ao"; m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = 1; return m;
+}
+const std = o => new THREE.MeshPhysicalMaterial(o);
+const mk = {
+  body: () => withAO(std({color:col(0x24272d), roughness:.44, metalness:.55, clearcoat:.55, clearcoatRoughness:.28})),
+  dark: () => withAO(std({color:col(0x17181b), roughness:.62, metalness:.1, clearcoat:.15, clearcoatRoughness:.5})),
+  gold: () => withAO(std({color:new THREE.Color(1,.56,.07), roughness:.18, metalness:1})),
+  tool: () => withAO(std({color:col(0x5d646d), roughness:.55, metalness:.2, clearcoat:.25})),
+  steel:() => withAO(std({color:col(0xd5d8dd), roughness:.24, metalness:1}))
+};
+const glass = {body:0x9aa3b0, gold:0xe4ac35, dark:0x9aa3b0}, gl = k => mats["g_"+k] ||= new THREE.MeshBasicMaterial({color:glass[k]||0x9aa3b0, transparent:true, opacity:k === "gold" ? .16 : .1, depthWrite:false, side:THREE.DoubleSide});
+function makeMats(){ if (!mats.body) for (const k in mk) mats[k] = mk[k](); }
+const plain = {     // то же без запечённых теней: для простых тел
+  gold: o => std(Object.assign({color:new THREE.Color(1,.56,.07), roughness:.18, metalness:1}, o)),
+  steel:o => std(Object.assign({color:col(0xc9ccd2), roughness:.26, metalness:1}, o)),
+  satin:o => std(Object.assign({color:col(0x2b2e34), roughness:.38, metalness:.5, clearcoat:.7, clearcoatRoughness:.2}, o)),
+  rubber:o => std(Object.assign({color:col(0x1a1b1e), roughness:.75, metalness:0}, o))
+};
+const lineMat = {};
+function edgeLines(g, kind){
+  const c = {body:[0xffe2ae,.34], dark:[0xffe2ae,.2], gold:[0xffe0a0,.0], steel:[0xffffff,.3], tool:[0xffffff,.12]}[kind];
+  const m = lineMat[kind] ||= new THREE.LineBasicMaterial({color:c[0], transparent:true, opacity:c[1], blending:THREE.AdditiveBlending, depthWrite:false});
+  return new THREE.LineSegments(g.userData.rim, m);
+}
+// студия: светящиеся панели ярче белого, поэтому на металле живые блики. side = с какой стороны камера
+function envMap(renderer, side = 1){
+  const s = new THREE.Scene(); s.background = new THREE.Color(.012,.012,.015);
+  const box = (w,h,x,y,z,c,k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(c[0]*k,c[1]*k,c[2]*k), side:THREE.DoubleSide, toneMapped:false})); m.position.set(x,y,z*side); m.lookAt(0,0,0); s.add(m); };
+  const W = [1,.96,.9], G = [1,.70,.34], B = [.72,.84,1];
+  box(3.2,1.1, -1.2,6,2.2, W,3.2);  box(1.1,7, -5.5,1.5,2.6, W,4.2);  box(.35,7, -3.6,1.5,5, W,3.5);
+  box(1.6,6, 6,1.2,.6, G,4.5);  box(.4,6, 4.4,1.5,4.2, W,3.6);
+  box(7,.8, 0,3.2,-6, G,5.5);  box(1,5, -4.5,2,-4.5, B,3);  box(1,5, 4.8,2,-4.2, W,3);
+  box(9,3, 0,-5,2, [.5,.42,.32],.5);  box(6,2.5, 0,.3,7, W,.5);
+  const pm = new THREE.PMREMGenerator(renderer); const t = pm.fromScene(s,.018).texture; pm.dispose(); return t;
+}
+function radial(stops){
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), r = g.createRadialGradient(128,128,0,128,128,128);
+  for (const [o,v] of stops) r.addColorStop(o, v); g.fillStyle = r; g.fillRect(0,0,256,256); return new THREE.CanvasTexture(c);
+}
+const packs = {};
+function loadPack(k){
+  return packs[k] ||= new Promise((ok, bad) => { const sc = document.createElement("script"); sc.src = "m/" + k + ".js"; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); });
+}
+function b64(str, T){ const b = atob(str), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); }
+function geo(name){
+  if (geoCache[name]) return geoCache[name];
+  const d = GEO[name], q = b64(d.p, Uint16Array), o = b64(d.n, Int16Array), a = b64(d.a, Uint8Array), n = q.length/3, pos = new Float32Array(n*3), nor = new Float32Array(n*3);
+  for (let i = 0; i < q.length; i++) pos[i] = d.m[i%3] + q[i]*d.s;
+  for (let i = 0; i < n; i++){ let x = o[i*2]/32767, y = o[i*2+1]/32767; const z = 1-Math.abs(x)-Math.abs(y); if (z < 0){ const t = x; x = (1-Math.abs(y))*(x >= 0 ? 1 : -1); y = (1-Math.abs(t))*(y >= 0 ? 1 : -1); } const l = Math.hypot(x,y,z); nor[i*3] = x/l; nor[i*3+1] = y/l; nor[i*3+2] = z/l; }
+  const g = new THREE.BufferGeometry(), P = new THREE.BufferAttribute(pos,3), I = d.w ? Uint32Array : Uint16Array;
+  g.setAttribute("position", P); g.setAttribute("normal", new THREE.BufferAttribute(nor,3)); g.setAttribute("ao", new THREE.BufferAttribute(a,1,true));
+  g.setIndex(new THREE.BufferAttribute(b64(d.i, I),1));
+  const e = b64(d.e, I), ln = arr => { const l = new THREE.BufferGeometry(); l.setAttribute("position", P); l.setIndex(new THREE.BufferAttribute(arr,1)); return l; };
+  g.userData.rim = ln(e.slice(0, d.c*2)); g.userData.wire = ln(e);
+  return geoCache[name] = g;
+}
+function baseRenderer(cv){
+  const r = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:"high-performance"});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; return r;
+}
+const phone = matchMedia("(max-width:820px)").matches;
+
+/* ---------- витрина: изделие на зеркальном подиуме, свет неподвижен, блики бегут по граням ---------- */
+function Viewer(cv, loadEl, opt){
+  makeMats();
+  const renderer = baseRenderer(cv); renderer.autoClear = false;
+  const scene = new THREE.Scene(); scene.environment = envMap(renderer);
+  const key = new THREE.DirectionalLight(0xfff0d8, .7); scene.add(key, key.target); key.castShadow = true; key.shadow.mapSize.set(phone?1024:2048, phone?1024:2048); key.shadow.radius = 6; key.shadow.bias = -.0005;
+  const cam = new THREE.PerspectiveCamera(26,1,1,8000);
+  const root = new THREE.Group(); scene.add(root);
+  const lift = new THREE.Group(); root.add(lift);
+  const model = new THREE.Group(); model.rotation.x = -Math.PI/2; lift.add(model);
+  // пол: гасит отражение к краям, кольцо с делениями крутится вместе с изделием
+  const floor = new THREE.Scene(), fg = new THREE.Group(); floor.add(fg);
+  const flat = (g, m) => { const o = new THREE.Mesh(g, m); o.rotation.x = -Math.PI/2; fg.add(o); return o; };
+  const fade = flat(new THREE.PlaneGeometry(9,9), new THREE.MeshBasicMaterial({map:radial([[0,"rgba(0,0,0,.42)"],[.2,"rgba(0,0,0,.26)"],[.3,"rgba(0,0,0,.05)"],[.36,"rgba(0,0,0,0)"],[1,"rgba(0,0,0,0)"]]), transparent:true, depthTest:false, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.ZeroFactor, blendDst:THREE.SrcAlphaFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.SrcAlphaFactor}));
+  const pool = flat(new THREE.PlaneGeometry(3.1,3.1), new THREE.MeshBasicMaterial({map:radial([[0,"rgba(0,0,0,.72)"],[.45,"rgba(0,0,0,.5)"],[.75,"rgba(0,0,0,.16)"],[1,"rgba(0,0,0,0)"]]), transparent:true, depthTest:false, depthWrite:false, toneMapped:false}));
+  const ringM = new THREE.MeshBasicMaterial({color:0xe9ae45, transparent:true, opacity:.85, depthTest:false, depthWrite:false, toneMapped:false});
+  flat(new THREE.RingGeometry(1.16,1.168,160), ringM);
+  const tk = []; for (let i = 0; i < 96; i++){ const a = i/96*2*Math.PI, r = i%8 ? 1.2 : 1.235; tk.push(Math.cos(a)*1.185,0,Math.sin(a)*1.185, Math.cos(a)*r,0,Math.sin(a)*r); }
+  const ticks = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(tk,3)), new THREE.LineBasicMaterial({color:0xe9ae45, transparent:true, opacity:.55, depthTest:false, toneMapped:false})); fg.add(ticks);
+  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.ShadowMaterial({opacity:.5})); catcher.rotation.x = -Math.PI/2; catcher.receiveShadow = true; scene.add(catcher);
+  fg.visible = catcher.visible = !opt.noFloor;
+  const st = {yaw: opt.yaw ?? .6, pitch: opt.pitch ?? .45, vy:0, spin: !reduce && opt.spin !== false, ex:0, exT:0, parts:[], hinge:null, ang:0, angT:0, rad:120, visible:true, dragging:false, neg:0, k:null};
+  Object.assign(st, {tool:false, tw:0, flow:false, fl:null, slab:null}); let W = 1, H = 1;
+  function fit(){ W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return; renderer.setSize(W,H,false); cam.aspect = W/H; cam.updateProjectionMatrix(); }
+  new ResizeObserver(fit).observe(cv);
+  let px=0, py=0;
+  cv.addEventListener("pointerdown", e => { st.dragging = true; px = e.clientX; py = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!st.dragging) return; const dx = e.clientX-px, dy = e.clientY-py; px = e.clientX; py = e.clientY; st.vy = dx*.006; st.yaw += dx*.006; st.pitch = Math.max(.06, Math.min(1.2, st.pitch + dy*.004)); });
+  const up = () => st.dragging = false; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  new IntersectionObserver(es => st.visible = es[0].isIntersecting).observe(cv);
+  async function show(k){
+    st.k = k; loadEl.style.opacity = 1; loadEl.textContent = "Загружаем модель…";
+    let parts, geos;
+    try { await loadPack(k); if (st.k !== k) return; parts = MAN[k].parts; geos = parts.map(p => geo(p.f)); }
+    catch (e) { loadEl.textContent = "Модель не загрузилась"; return; }
+    model.clear(); st.parts = []; st.hinge = new THREE.Group(); model.add(st.hinge);
+    const RX = {cut90:0, mini:0, cut45:-Math.PI/4, clamp:0}, rx = k in RX ? RX[k] : -Math.PI/2, mr = new THREE.Matrix4().makeRotationX(rx); model.rotation.x = rx; model.position.set(0,0,0);
+    const bx = g => { const b = new THREE.Box3(), a = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < a.count; i++) b.expandByPoint(v.fromBufferAttribute(a,i).applyMatrix4(mr)); return b; };
+    const box = new THREE.Box3(), box2 = new THREE.Box3(), mins = [];
+    parts.forEach((p,i) => { const m = new THREE.Mesh(geos[i], mats[p.c]); m.castShadow = m.receiveShadow = true; if (p.c !== "gold") m.add(edgeLines(geos[i], p.c)); m.userData.e = new THREE.Vector3(...p.e); (p.r ? st.hinge : model).add(m); st.parts.push(m); m.userData.p = p; const b = p.t ? null : bx(geos[i]); if (!/grinder|bucket/.test(p.f)) box2.union(b || bx(geos[i])); mins.push(b ? b.min.y : 1e9); if (b) box.union(b); });
+    st.slab = slabFor(k); if (st.slab) model.add(st.slab); st.fl = flowFor(MAN[k].path); if (st.fl) model.add(st.fl.o); if (opt.fit) opt.fit(box);
+    if (opt.scene) opt.scene(model, st, box);
+    const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+    model.position.set(-c.x, -box.min.y, -c.z); st.cy = size.y/2;
+    st.dx = box2.getCenter(new THREE.Vector3()).sub(c); st.k2 = box2.getSize(new THREE.Vector3()).length()/size.length()*1.22;
+    st.neg = Math.max(0, ...parts.map((p,i) => p.t ? 0 : box.min.y-mins[i]-new THREE.Vector3(...p.e).applyMatrix4(mr).y*1.4));
+    st.rad = size.length()/2; const r = st.rad;
+    fg.scale.setScalar(r*(k === "family" ? .98 : .86)); catcher.scale.setScalar(r*6);
+    key.position.set(-r*1.1, r*3.2, r*1.3); Object.assign(key.shadow.camera, {left:-r*1.7, right:r*1.7, top:r*1.7, bottom:-r*1.7, near:r*.5, far:r*7}); key.shadow.normalBias = r*.004; key.shadow.camera.updateProjectionMatrix();
+    if (st.ex === 0 && opt.assemble && !reduce) st.ex = 1;
+    loadEl.style.opacity = 0;
+  }
+  let last = performance.now();
+  function frame(t){
+    requestAnimationFrame(frame); const dt = Math.min(.1, (t-last)/1000), f = dt*60; last = t;
+    if (!st.visible) return;
+    if (!st.dragging){ if (st.spin && opt.sway) st.yaw = Math.sin(t*.00022)*.42; else if (st.spin) st.yaw += .0042*f; else { st.yaw += st.vy; st.vy *= .92; } }
+    st.ex += (st.exT - st.ex) * (reduce ? 1 : 1-Math.pow(.935, f)); st.ang += (st.angT - st.ang) * (reduce ? 1 : 1-Math.pow(.88, f));
+    for (const m of st.parts) m.position.copy(m.userData.e).multiplyScalar(st.ex*(opt.exs||1.4));
+    lift.position.y = st.neg*st.ex;
+    if (st.hinge) st.hinge.rotation.z = st.ang;
+    st.tw += ((st.tool ? 1 : 0)-st.tw)*(reduce ? 1 : 1-Math.pow(.9, f));
+    for (const m of st.parts){ const p = m.userData.p; if (p.t) m.visible = st.tool && st.ex < .5; else { const x = st.flow, want = x && p.c !== "steel" ? gl(p.c) : mats[p.c]; if (m.material !== want){ m.material = want; m.castShadow = !x; } } if (p.t && m.visible){ const w = st.flow ? gl("body") : mats[p.c]; if (m.material !== w) m.material = w; } }
+    if (st.dx) lift.position.x = -st.dx.x*st.tw, lift.position.z = -st.dx.z*st.tw;
+    if (st.slab) { st.slab.visible = st.tool && st.ex < .5; const sm = st.slab.children[0].material; if (sm.transparent !== st.flow){ sm.transparent = st.flow; sm.opacity = st.flow ? .22 : 1; sm.depthWrite = !st.flow; sm.needsUpdate = true; } }
+    if (st.fl){ st.fl.o.visible = st.flow; if (st.flow) st.fl.step(dt); }
+    root.rotation.y = ticks.rotation.y = st.yaw;
+    const D = st.rad/Math.sin(cam.fov*Math.PI/360)*(opt.zoom||1)*({rims:.74, kit:.86}[st.k]||1)*(1+st.ex*(.1+32/st.rad))*(1+(st.k2-1)*st.tw)*Math.max(1, 1/cam.aspect);
+    const ty = st.cy*(1-.1*st.tw)+st.rad*.16*st.tw+lift.position.y*.7;
+    cam.position.set(0, ty+Math.sin(st.pitch)*D, Math.cos(st.pitch)*D); cam.lookAt(0, ty, 0);
+    renderer.clear();
+    if (!opt.noFloor && st.parts.length){
+      const low = st.parts.filter(m => m.visible && /bucket/.test(m.userData.p.f)).concat(st.slab && st.slab.visible ? [st.slab] : []); low.forEach(o => o.visible = false); root.scale.y = -1; catcher.visible = false; renderer.render(scene, cam); root.scale.y = 1; catcher.visible = true; low.forEach(o => o.visible = true);
+      renderer.render(floor, cam); renderer.clearDepth();
+    }
+    renderer.render(scene, cam);
+  }
+  requestAnimationFrame(frame);
+  return {st, show};
+}
+
+
+const hero = Viewer($("heroCv"), $("heroLoad"), {yaw:.0, pitch:phone ? .62 : .5, zoom:phone ? .94 : .72, sway:true}); hero.show("family");
+const main = Viewer($("cv"), $("load"), {yaw:-.6, pitch:.42, zoom:1.02, assemble:false}); window.V3 = {hero, main};
+let cur = ITEMS[0], sub = "cut90";
+const set = (b, on) => b.setAttribute("aria-pressed", on);
+function draw(){
+  document.querySelectorAll("#pick button").forEach((b,i) => set(b, ITEMS[i] === cur));
+  $("iN").textContent = cur.n; $("iT").textContent = cur.t;
+  $("iV").innerHTML = (cur.v||[]).map(v => `<button data-k="${v[0]}" aria-pressed="${v[0] === sub}">${v[1]}</button>`).join("");
+  $("iD").innerHTML = cur.d.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+  const f = INFO[sub]; $("iS").innerHTML = f ? `<div><b>${f.size.map(x => Math.round(x/10)).join(" × ")} см</b><span>корпус</span></div><div><b>до ${f.g} г</b><span>пластика без адаптера и мелочей</span></div>` : "";
+  const m = MAN[sub], tool = m.parts.some(p => p.t); $("bTool").hidden = !tool; $("bFlow").hidden = !m.path.length; $("bEx").hidden = !m.parts.some(p => p.e.some(x => x));
+}
+function go(it, k){ cur = it; sub = k||it.k; main.st.exT = main.st.ex = 0; set($("bEx"), false); draw(); main.show(sub); }
+$("pick").innerHTML = ITEMS.map(i => `<button><img src="t/${i.k}.jpg" alt="">${i.n}</button>`).join("");
+$("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(ITEMS[[...$("pick").children].indexOf(b)]); });
+$("iV").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(cur, b.dataset.k); });
+const tog = (id, f) => $(id).addEventListener("click", () => { const on = $(id).getAttribute("aria-pressed") !== "true"; set($(id), on); f(on); });
+tog("bTool", on => main.st.tool = on); tog("bFlow", on => main.st.flow = on); tog("bEx", on => main.st.exT = on ? 1 : 0); tog("bSpin", on => main.st.spin = on);
+if (reduce) set($("bSpin"), false);
+$("need").innerHTML = NEED.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span><span>Нужно для: ${r[2]}</span></div>`).join("");
+go(cur);
+}
+</script>
+</body>
+</html>
